@@ -7,23 +7,32 @@ import RestTimer from '../components/RestTimer.jsx';
 import { ChevronLeft, CheckIcon, PlusIcon, MinusIcon } from '../components/Icons.jsx';
 
 const STEPS = [1, 1.25, 2, 2.5, 5];
+// Fondo propio (bg-ink/10) para que el botón se distinga también sobre la fila gris.
+const STEP_BTN = 'tap grid h-11 w-8 shrink-0 place-items-center rounded-full bg-ink/10 min-[360px]:w-10';
 
 function RirStepper({ value, onChange }) {
   const v = value ?? 0;
   return (
-    <div className="flex flex-col items-center" role="group" aria-label="RIR">
-      <span className="mb-0.5 text-[9px] font-semibold uppercase text-muted">RIR</span>
-      <div className="flex items-center">
-        <button type="button" onClick={() => onChange(Math.max(0, v - 1))} aria-label="Menos RIR" className="tap grid h-9 w-9 place-items-center rounded-full bg-card2 text-[16px]">−</button>
-        <span className="w-7 text-center text-[17px] font-semibold tabular-nums">{v}</span>
-        <button type="button" onClick={() => onChange(Math.min(5, v + 1))} aria-label="Más RIR" className="tap grid h-9 w-9 place-items-center rounded-full bg-card2 text-[16px]">+</button>
-      </div>
+    <div className="flex items-center" role="group" aria-label="RIR">
+      <span className="mr-1.5 text-[11px] font-semibold uppercase text-muted">RIR</span>
+      <button type="button" onClick={() => onChange(Math.max(0, v - 1))} aria-label="Menos RIR" className={STEP_BTN}><MinusIcon size={18} /></button>
+      <span className="w-7 text-center text-[20px] font-semibold tabular-nums">{v}</span>
+      <button type="button" onClick={() => onChange(Math.min(5, v + 1))} aria-label="Más RIR" className={STEP_BTN}><PlusIcon size={18} /></button>
     </div>
   );
 }
 
+function CheckButton({ done, onClick, label }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={done} aria-label={label}
+      className={`tap grid h-11 w-14 shrink-0 place-items-center rounded-pill min-[360px]:w-[72px] ${done ? 'bg-brand text-onbrand' : 'border-2 border-brand/40 text-brand'}`}>
+      <CheckIcon size={22} />
+    </button>
+  );
+}
+
 /** − valor + ; el valor también se puede teclear. */
-function Stepper({ value, step, onChange, label, wide }) {
+function Stepper({ value, step, onChange, label }) {
   const [txt, setTxt] = useState(null);
   const commit = () => {
     const n = parseFloat(String(txt).replace(',', '.'));
@@ -32,8 +41,8 @@ function Stepper({ value, step, onChange, label, wide }) {
   };
   const bump = (d) => onChange(Math.max(0, Math.round((value + d) * 100) / 100));
   return (
-    <div className="flex items-center" role="group" aria-label={label}>
-      <button onClick={() => bump(-step)} aria-label={`${label} menos`} className="tap grid h-11 w-11 place-items-center rounded-full bg-card2"><MinusIcon size={18} /></button>
+    <div className="flex min-w-0 items-center" role="group" aria-label={label}>
+      <button onClick={() => bump(-step)} aria-label={`${label} menos`} className={STEP_BTN}><MinusIcon size={18} /></button>
       <input
         inputMode="decimal" aria-label={label}
         value={txt ?? fmtNum(value)}
@@ -41,9 +50,10 @@ function Stepper({ value, step, onChange, label, wide }) {
         onChange={(e) => setTxt(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === 'Enter' && e.target.blur()}
-        className={`${wide ? 'w-[58px]' : 'w-[40px]'} bg-transparent text-center text-[20px] font-semibold tabular-nums`}
+        size={1}
+        className="w-full min-w-0 flex-1 bg-transparent text-center text-[18px] min-[360px]:text-[20px] font-semibold tabular-nums"
       />
-      <button onClick={() => bump(step)} aria-label={`${label} más`} className="tap grid h-11 w-11 place-items-center rounded-full bg-card2"><PlusIcon size={18} /></button>
+      <button onClick={() => bump(step)} aria-label={`${label} más`} className={STEP_BTN}><PlusIcon size={18} /></button>
     </div>
   );
 }
@@ -56,7 +66,7 @@ function ExerciseCard({ ex, day, session, state, onSetDone }) {
   const cycleStep = () => actions.setStep(ex.id, STEPS[(STEPS.indexOf(step) + 1) % STEPS.length] ?? 2.5);
 
   return (
-    <section className="card p-4" aria-label={ex.name}>
+    <section className="card p-3" aria-label={ex.name}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[12px] text-muted">{ex.muscle}</p>
@@ -76,35 +86,39 @@ function ExerciseCard({ ex, day, session, state, onSetDone }) {
         )}
       </p>
 
+      <div className="mt-3 grid grid-cols-2 gap-2 px-2 text-center text-[11px] font-semibold uppercase text-muted" aria-hidden="true">
+        <span>Peso (kg)</span><span>Reps</span>
+      </div>
+
       {session.warm?.[ex.id] && (
-        <ol className="mt-3 space-y-2" aria-label="Calentamiento y aproximación">
+        <ol className="mt-1.5 space-y-2" aria-label="Calentamiento y aproximación">
           {session.warm[ex.id].map((r, i) => (
-            <li key={i} className={`flex items-center justify-between gap-1 rounded-[20px] border border-dashed border-brand/40 p-2 ${r.done ? 'bg-brand/10' : ''}`}>
-              <span className="w-12 text-center text-[11px] font-semibold leading-tight text-brand">{r.kind === 'cal' ? 'Calent.' : 'Aprox.'}<br /><span className="text-muted">{fmtClock(r.restSec)}</span></span>
-              <Stepper label="Peso" wide value={r.w} step={step} onChange={(w) => actions.updateWarm(session.id, ex.id, i, { w })} />
-              <Stepper label="Repeticiones" value={r.r} step={1} onChange={(v) => actions.updateWarm(session.id, ex.id, i, { r: v })} />
-              <button onClick={() => { unlockAudio(); actions.toggleWarm(session.id, ex.id, i, ex.name); }} aria-pressed={r.done} aria-label={r.done ? 'Desmarcar' : 'Completar calentamiento'}
-                className={`tap grid h-12 w-12 shrink-0 place-items-center rounded-full ${r.done ? 'bg-brand text-onbrand' : 'border-2 border-brand/40 text-brand'}`}>
-                <CheckIcon size={22} />
-              </button>
+            <li key={i} className={`rounded-[20px] border border-dashed border-brand/40 p-2 ${r.done ? 'bg-brand/10' : ''}`}>
+              <div className="grid grid-cols-2 gap-2">
+                <Stepper label="Peso" value={r.w} step={step} onChange={(w) => actions.updateWarm(session.id, ex.id, i, { w })} />
+                <Stepper label="Repeticiones" value={r.r} step={1} onChange={(v) => actions.updateWarm(session.id, ex.id, i, { r: v })} />
+              </div>
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <span className="pl-1 text-[12px] font-semibold text-brand">{r.kind === 'cal' ? 'Calent.' : 'Aprox.'} <span className="text-muted">· {fmtClock(r.restSec)}</span></span>
+                <CheckButton done={r.done} label={r.done ? 'Desmarcar' : 'Completar calentamiento'}
+                  onClick={() => { unlockAudio(); actions.toggleWarm(session.id, ex.id, i, ex.name); }} />
+              </div>
             </li>
           ))}
         </ol>
       )}
-      <ol className="mt-3 space-y-2">
+      <ol className="mt-2 space-y-2">
         {rows.map((r, i) => (
-          <li key={i} className={`flex items-center justify-between gap-1 rounded-[20px] p-2 transition-colors ${r.done ? 'bg-brand/10' : 'bg-card2'}`}>
-            <span className="w-5 text-center text-[13px] font-semibold text-muted">{i + 1}</span>
-            <div className="flex flex-col items-center">
-              <Stepper label="Peso" wide value={r.w} step={step} onChange={(w) => actions.updateSet(session.id, ex.id, i, { w })} />
+          <li key={i} className={`rounded-[20px] p-2 transition-colors ${r.done ? 'bg-brand/10' : 'bg-card2'}`}>
+            <div className="grid grid-cols-2 gap-2">
+              <Stepper label="Peso" value={r.w} step={step} onChange={(w) => actions.updateSet(session.id, ex.id, i, { w })} />
+              <Stepper label="Repeticiones" value={r.r} step={1} onChange={(v) => actions.updateSet(session.id, ex.id, i, { r: v })} />
             </div>
-            <Stepper label="Repeticiones" value={r.r} step={1} onChange={(v) => actions.updateSet(session.id, ex.id, i, { r: v })} />
-            <RirStepper value={r.rir} onChange={(rir) => actions.updateSet(session.id, ex.id, i, { rir })} />
-            <button
-              onClick={() => onSetDone(ex, i)} aria-pressed={r.done} aria-label={r.done ? 'Desmarcar serie' : 'Completar serie'}
-              className={`tap grid h-12 w-12 shrink-0 place-items-center rounded-full ${r.done ? 'bg-brand text-onbrand' : 'border-2 border-brand/40 text-brand'}`}>
-              <CheckIcon size={22} />
-            </button>
+            <div className="mt-2 flex items-center justify-between gap-1">
+              <span className="w-6 text-center text-[13px] font-semibold text-muted" aria-label={`Serie ${i + 1}`}>{i + 1}</span>
+              <RirStepper value={r.rir} onChange={(rir) => actions.updateSet(session.id, ex.id, i, { rir })} />
+              <CheckButton done={r.done} label={r.done ? 'Desmarcar serie' : 'Completar serie'} onClick={() => onSetDone(ex, i)} />
+            </div>
           </li>
         ))}
       </ol>
@@ -154,9 +168,9 @@ export default function Workout({ dayId, onClose }) {
   const finish = () => { actions.finishSession(session.id); onClose(); };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-canvas">
-      <div className="mx-auto max-w-[430px] px-5 pt-safe" style={{ paddingBottom: 'calc(150px + env(safe-area-inset-bottom))' }}>
-        <header className="sticky top-0 z-10 -mx-5 flex items-center justify-between bg-canvas/95 px-5 pb-3 pt-2 backdrop-blur">
+    <div className="fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-canvas">
+      <div className="mx-auto max-w-[430px] px-4 pt-safe" style={{ paddingBottom: 'calc(150px + env(safe-area-inset-bottom))' }}>
+        <header className="sticky top-0 z-10 -mx-4 flex items-center justify-between bg-canvas/95 px-4 pb-3 pt-2 backdrop-blur">
           <button onClick={onClose} className="btn-round" aria-label="Volver"><ChevronLeft /></button>
           <div className="text-center">
             <p className="text-[12px] text-muted">{weeks[wi]}{isDeloadWeek(wi) ? ' · descarga' : ''} · {fmtClock(Math.floor((now - session.startedAt) / 1000))}</p>
