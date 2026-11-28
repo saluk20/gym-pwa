@@ -1,31 +1,41 @@
-// Historial de pesos por ejercicio unificado entre rutinas antiguas, actual y siguiente (las sesiones de la app se añaden aparte).
+// Historial de pesos por ejercicio unificado entre rutinas antiguas, actual y cola de siguientes (las sesiones de la app se añaden aparte).
 import oldRoutines from '../data/old-routines.json' with { type: 'json' };
 import oldLogs from '../data/old-logs.json' with { type: 'json' };
 import current from '../data/routine.json' with { type: 'json' };
 import next from '../data/next-routine.json' with { type: 'json' };
+import next2 from '../data/next-routine-2.json' with { type: 'json' };
+import next3 from '../data/next-routine-3.json' with { type: 'json' };
 import { keyOf } from './exkey.js';
+import { routineIdOfEx } from './program.js';
 
 /** Orden cronológico de las rutinas (las hojas del Excel van de la más antigua a la más reciente). */
 export const ROUTINES = [
   ...oldRoutines.routines.map((r) => ({ id: r.id, label: r.title.replace(/^Rutina\s+/i, ''), short: r.title.replace(/^Rutina\s+/i, '').replace(/\s*20\d\d/g, '').replace(/\s*-\s*/g, '–') })),
   { id: 'current', label: 'Retoma Octubre', short: 'Retoma Oct' },
   { id: 'next', label: next.title, short: next.short },
+  { id: 'next2', label: next2.title, short: next2.short },
+  { id: 'next3', label: next3.title, short: next3.short },
 ];
 const order = Object.fromEntries(ROUTINES.map((r, i) => [r.id, i]));
+const allPlans = [current, next, next2, next3];
 
-/** exId (de la rutina actual o siguiente) → clave de ejercicio. */
+/** exId → clave de ejercicio. */
 export const KEY_BY_ID = {};
 export const META = {}; // key → { name, muscle }
-for (const rt of [current, next]) for (const d of rt.days) for (const e of d.exercises) { KEY_BY_ID[e.id] = keyOf(e.name); META[keyOf(e.name)] = { name: e.name, muscle: e.muscle }; }
+for (const rt of allPlans) for (const d of rt.days) for (const e of d.exercises) { KEY_BY_ID[e.id] = keyOf(e.name); META[keyOf(e.name)] = { name: e.name, muscle: e.muscle }; }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 for (const r of oldRoutines.routines) for (const d of r.days) for (const e of d.exercises) META[keyOf(e.name)] ??= { name: e.name, muscle: e.muscle };
-// Ejercicios anotados solo en el registro de una hoja (nombres libres): se muestran tal cual, sin músculo.
 for (const l of oldLogs.logs) META[keyOf(l.name)] ??= { name: cap(l.name.toLowerCase()), muscle: '' };
+
+const routineByRid = { current, next, next2, next3 };
 
 /** Sesión hecha en una semana de descarga (sus pesos son al 90 %: no deben servir de base para progresar). */
 export const isDeloadSession = (s) => {
-  const rt = Object.keys(s.sets)[0]?.startsWith('n') ? next : current;
-  return /^Descarga/i.test(rt.weeks[s.weekIndex] ?? '');
+  const exId = Object.keys(s.sets)[0];
+  if (!exId) return false;
+  const rid = routineIdOfEx(exId);
+  const rt = routineByRid[rid];
+  return /^Descarga/i.test(rt?.weeks[s.weekIndex] ?? '');
 };
 
 const wkLabel = (w) => String(w).replace('Semana ', 'S');
@@ -54,8 +64,8 @@ export function pointsFor(key, sessions = []) {
       const done = sets.filter((x) => x.done && x.r > 0);
       if (!done.length) continue;
       const best = done.reduce((a, b) => ((b.w || 0) * b.r > (a.w || 0) * a.r ? b : a));
-      const rid = exId.startsWith('n') ? 'next' : 'current';
-      const rt = rid === 'next' ? next : current;
+      const rid = routineIdOfEx(exId);
+      const rt = routineByRid[rid];
       pts.push({ key, rid, ord: order[rid] * 1000 + 500 + s.finishedAt / 1e13, label: `${ROUTINES[order[rid]].short} · ${wkLabel(rt.weeks[s.weekIndex] ?? '')}`, weight: best.w || 0, reps: best.r, src: 'app', at: s.finishedAt });
     }
   }
@@ -66,7 +76,7 @@ export function pointsFor(key, sessions = []) {
 export function exerciseList(sessions = []) {
   const keys = new Set(STATIC.map((p) => p.key));
   for (const s of sessions) if (s.finishedAt) for (const id of Object.keys(s.sets)) if (KEY_BY_ID[id]) keys.add(KEY_BY_ID[id]);
-  for (const k of Object.keys(META)) if (current.days.concat(next.days).some((d) => d.exercises.some((e) => keyOf(e.name) === k))) keys.add(k);
+  for (const k of Object.keys(META)) if (allPlans.some((rt) => rt.days.some((d) => d.exercises.some((e) => keyOf(e.name) === k)))) keys.add(k);
   return [...keys].map((key) => ({ key, ...(META[key] ?? { name: key, muscle: '' }), n: pointsFor(key, sessions).length })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
 }
 

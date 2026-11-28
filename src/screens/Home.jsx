@@ -76,7 +76,7 @@ export default function Home({ go, openWorkout }) {
         {!open && <button onClick={() => confirm(`¿Saltar el Día ${next.n} esta semana? Cuenta como pasado y no registra nada.`) && actions.skipDay(next.id)} className="tap mt-2 w-full text-center text-[12px] text-muted underline">No puedo hacer el Día {next.n} · saltar</button>}
       </section>
 
-      {ACTIVE_ID === 'current' && routineFinished(st) && (
+      {routineFinished(st) && NEXT && (
         <button onClick={() => go('routines')} className="tap card mt-3 flex w-full items-center gap-3 p-4 text-left">
           <span className="rounded-pill bg-brand px-3 py-1 text-[12px] font-semibold uppercase text-onbrand">Nueva</span>
           <span className="min-w-0 flex-1 truncate text-[13px]">Terminaste la rutina. Activa «{NEXT.title}».</span>

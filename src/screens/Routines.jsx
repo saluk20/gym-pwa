@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore, actions } from '../lib/store.js';
-import { days, cursorOf, weeks, suggestionFor, ACTIVE_ID, NEXT, routineFinished, lastWeekIndex, schedule } from '../lib/program.js';
+import { days, cursorOf, weeks, suggestionFor, ACTIVE_ID, NEXT, NEXT_ID, routineFinished, lastWeekIndex, schedule, queueAfter, routineOf } from '../lib/program.js';
 import { fmtLong, fmtShort } from '../lib/schedule.js';
 import old from '../data/old-routines.json';
 import { KIND_LABEL } from '../lib/progression.js';
@@ -38,29 +38,34 @@ function OldRoutine({ r, onBack }) {
   );
 }
 
-function NextRoutine({ onBack }) {
+function QueuedRoutine({ routineId, onBack }) {
   const st = useStore();
   const [di, setDi] = useState(0);
-  const day = NEXT.days[di];
-  const ready = routineFinished(st);
-  const start = schedule(st).nextStart ?? '';
+  const meta = queueAfter().find((q) => q.id === routineId) ?? (routineId === NEXT_ID ? { id: NEXT_ID, routine: NEXT } : null);
+  if (!meta) return null;
+  const { id, routine: rt } = meta;
+  const day = rt.days[di];
+  const ready = routineFinished(st) && id === NEXT_ID;
+  const slot = schedule(st).queue.find((q) => q.id === id);
+  const start = slot?.start ?? schedule(st).nextStart ?? '';
+  const deloadWeeks = (slot?.weeks ?? schedule(st).next).filter((w) => w.deload);
   const vol = {};
-  for (const d of NEXT.days) for (const e of d.exercises) vol[e.muscle] = (vol[e.muscle] ?? 0) + e.sets;
+  for (const d of rt.days) for (const e of d.exercises) vol[e.muscle] = (vol[e.muscle] ?? 0) + e.sets;
   return (
     <div className="px-5 pt-safe pb-nav">
       <button onClick={onBack} className="tap mt-4 text-[14px] font-semibold text-brand">← Rutinas</button>
-      <h1 className="mt-2 text-[24px] leading-tight">{NEXT.title}</h1>
-      <p className="text-[13px] capitalize text-muted">Empieza {fmtLong(start)} · {NEXT.weeks.length} semanas ({NEXT.weeks.filter((w) => /^Descarga/i.test(w)).length} descarga{schedule(st).next.filter((w) => w.deload).map((w) => ` · ${fmtShort(w.mon)}`).join('')})</p>
+      <h1 className="mt-2 text-[24px] leading-tight">{rt.title}</h1>
+      <p className="text-[13px] capitalize text-muted">Empieza {fmtLong(start)} · {rt.weeks.length} semanas ({rt.weeks.filter((w) => /^Descarga/i.test(w)).length} descarga{deloadWeeks.map((w) => ` · ${fmtShort(w.mon)}`).join('')})</p>
 
       <section className="card mt-4 p-4">
-        <h2 className="text-[15px]">Qué cambia respecto a la actual</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-muted">{NEXT.changes.map((c) => <li key={c}>{c}</li>)}</ul>
+        <h2 className="text-[15px]">Resumen</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-muted">{(rt.changes ?? []).map((c) => <li key={c}>{c}</li>)}</ul>
         <p className="mt-3 text-[12px] text-muted">Series por semana: {Object.entries(vol).map(([m, n]) => `${m} ${n}`).join(' · ')}. Pautas generales, no consejo médico ni deportivo.</p>
       </section>
 
       <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5">
-        {NEXT.days.map((d, i) => (
-          <button key={d.id} onClick={() => setDi(i)} className={`tap shrink-0 rounded-pill px-4 py-2 text-[14px] font-semibold ${di === i ? 'bg-brand text-onbrand' : 'bg-card text-muted shadow-card'}`}>Día {d.n}</button>
+        {rt.days.map((d) => (
+          <button key={d.id} onClick={() => setDi(d.n - 1)} className={`tap shrink-0 rounded-pill px-4 py-2 text-[14px] font-semibold ${di === d.n - 1 ? 'bg-brand text-onbrand' : 'bg-card text-muted shadow-card'}`}>Día {d.n}</button>
         ))}
       </div>
       <p className="mt-4 text-[17px] font-semibold">{day.name}</p>
@@ -70,16 +75,18 @@ function NextRoutine({ onBack }) {
             <p className="text-[12px] text-muted">{e.muscle}</p>
             <p className="text-[16px] font-semibold">{e.name}</p>
             <p className="mt-1 text-[13px] text-muted">{e.sets} × {e.repText}{e.rir ? ` · RIR ${e.rir}` : ''} · descanso {restTxt(e.restSec)}</p>
-            <p className="mt-1 text-[12px] text-muted">{e.seed ? `Peso de partida: ${fmtNum(e.seed.weight)} kg × ${e.seed.reps} (${e.seed.from}, rutina actual)` : 'Primera vez · eliges el peso'}</p>
+            <p className="mt-1 text-[12px] text-muted">{e.seed ? `Peso de partida: ${fmtNum(e.seed.weight)} kg × ${e.seed.reps} (${e.seed.from})` : 'Primera vez · eliges el peso'}</p>
           </li>
         ))}
       </ul>
 
       <div className="card mt-6 p-4">
         {ready ? (
-          <button onClick={() => confirm('¿Activar la rutina nueva? La actual pasa al historial y empiezas en la Semana 1.') && actions.activateRoutine('next')} className="tap h-12 w-full rounded-pill bg-brand text-[16px] font-semibold text-onbrand">Activar {NEXT.title}</button>
+          <button onClick={() => confirm(`¿Activar «${rt.title}»? Empiezas en la Semana 1.`) && actions.activateRoutine(id)} className="tap h-12 w-full rounded-pill bg-brand text-[16px] font-semibold text-onbrand">Activar {rt.title}</button>
         ) : (
-          <p className="text-[14px] text-muted">Se podrá activar cuando termines la rutina actual (última semana: {weeks[lastWeekIndex]}). Tus pesos y estadísticas pasan solos a la nueva.</p>
+          <p className="text-[14px] text-muted">
+            {id === NEXT_ID ? `Se podrá activar cuando termines la rutina activa (última semana: ${weeks[lastWeekIndex]}).` : 'Primero termina la rutina anterior de la cola y actívala desde aquí.'}
+          </p>
         )}
       </div>
     </div>
@@ -89,7 +96,7 @@ function NextRoutine({ onBack }) {
 export default function Routines({ openWorkout }) {
   const [oldId, setOldId] = useState(null);
   const sel0 = old.routines.find((r) => r.id === oldId);
-  if (oldId === 'next') return <NextRoutine onBack={() => setOldId(null)} />;
+  if (oldId === 'next' || oldId === 'next2' || oldId === 'next3') return <QueuedRoutine routineId={oldId} onBack={() => setOldId(null)} />;
   if (sel0) return <OldRoutine r={sel0} onBack={() => setOldId(null)} />;
   return <Active openWorkout={openWorkout} onOld={setOldId} />;
 }
@@ -101,8 +108,8 @@ function Active({ openWorkout, onOld }) {
   return (
     <div className="px-5 pt-safe pb-nav">
       <h1 className="mt-4 text-[28px]">Rutinas</h1>
-      <p className="text-[13px] text-muted">Activa · {ACTIVE_ID === 'next' ? NEXT.title : 'Rutina retoma Octubre'}</p>
-      {routineFinished(st) && ACTIVE_ID === 'current' && <p className="mt-2 rounded-card bg-brand/15 p-3 text-[14px] font-semibold text-brand">Terminaste la rutina. Activa la siguiente abajo.</p>}
+      <p className="text-[13px] text-muted">Activa · {routineOf(ACTIVE_ID).title}</p>
+      {routineFinished(st) && NEXT_ID && <p className="mt-2 rounded-card bg-brand/15 p-3 text-[14px] font-semibold text-brand">Terminaste la rutina. Activa la siguiente abajo.</p>}
       <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5">
         {days.map((d) => (
           <button key={d.id} onClick={() => setSel(d.id)}
@@ -140,16 +147,23 @@ function Active({ openWorkout, onOld }) {
         })}
       </ul>
 
-      {ACTIVE_ID === 'current' && (
+      {schedule(st).queue.length > 0 && (
         <>
-          <h2 className="mt-8 text-[20px]">Siguiente</h2>
-          <button onClick={() => onOld('next')} className="tap card mt-3 flex w-full items-center justify-between p-4 text-left">
-            <div className="min-w-0">
-              <p className="truncate text-[16px] font-semibold">{NEXT.title}</p>
-              <p className="text-[13px] capitalize text-muted">Empieza {fmtLong(schedule(st).nextStart)}</p>
-            </div>
-            <span className="text-muted">›</span>
-          </button>
+          <h2 className="mt-8 text-[20px]">En cola</h2>
+          <p className="text-[13px] text-muted">1) Febrero 2027 · 2) Josema/Ibon · 3) Texto 2028</p>
+          <ul className="mt-3 space-y-3">
+            {schedule(st).queue.map((q, i) => (
+              <li key={q.id}>
+                <button onClick={() => onOld(q.id)} className="tap card flex w-full items-center justify-between p-4 text-left">
+                  <div className="min-w-0">
+                    <p className="truncate text-[16px] font-semibold">{i + 1}. {q.title}</p>
+                    <p className="text-[13px] capitalize text-muted">Empieza {fmtLong(q.start)}</p>
+                  </div>
+                  <span className="text-muted">›</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </>
       )}
 

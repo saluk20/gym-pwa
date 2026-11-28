@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore, actions } from '../lib/store.js';
 import { recommend, appliedMode, MODES, MODE_HINT, iso, weekKey } from '../lib/plan.js';
-import { weeks, currentWeek, lastWeekIndex, NEXT, schedule } from '../lib/program.js';
+import { weeks, currentWeek, lastWeekIndex, schedule } from '../lib/program.js';
 import { daysUntil, fmtLong, fmtShort } from '../lib/schedule.js';
 import { ChevronLeft, ChevronRight, PlusIcon, StarIcon, TrashIcon } from '../components/Icons.jsx';
 
@@ -71,7 +71,7 @@ export default function Plan({ go }) {
   const applied = appliedMode(st.modes);
   const sch = schedule(st);
   const startIso = sch.nextStart;
-  const deloads = [...sch.mine, ...sch.next].filter((w) => w.deload);
+  const deloads = [...sch.mine, ...sch.queue.flatMap((q) => q.weeks)].filter((w) => w.deload);
   const todayIso = iso(Date.now());
   const upcoming = events.filter((e) => (e.endDate || e.date) >= iso(Date.now()));
 
@@ -106,13 +106,19 @@ export default function Plan({ go }) {
         )}
       </section>
 
-      {startIso && (
-        <section className="card mt-4 p-4" aria-label="Siguiente rutina">
-          <p className="text-[12px] text-muted">Siguiente rutina · empieza al acabar la actual ({weeks[lastWeekIndex]})</p>
-          <h2 className="mt-1 text-[18px]">{NEXT.title}</h2>
-          <p className="mt-1 text-[15px] font-semibold capitalize">{fmtLong(startIso)}</p>
-          <p className="text-[13px] text-muted">{daysUntil(startIso) > 0 ? `En ${daysUntil(startIso)} días · ` : ''}Estimada desde tu semana actual ({weeks[currentWeek(st)]}); se mueve sola si cambias de semana.</p>
-          <button onClick={() => go('routines')} className="tap mt-3 h-11 w-full rounded-pill bg-card2 text-[14px] font-semibold">Ver rutina</button>
+      {sch.queue.length > 0 && (
+        <section className="card mt-4 p-4" aria-label="Cola de rutinas">
+          <p className="text-[12px] text-muted">Cola tras la rutina activa ({weeks[lastWeekIndex]} si sigues la actual)</p>
+          <ul className="mt-2 space-y-3">
+            {sch.queue.map((q, i) => (
+              <li key={q.id}>
+                <p className="text-[15px] font-semibold">{i + 1}. {q.title}</p>
+                <p className="text-[13px] capitalize text-muted">{fmtLong(q.start)}{i === 0 && daysUntil(q.start) > 0 ? ` · en ${daysUntil(q.start)} días` : ''}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[12px] text-muted">Fechas estimadas desde {weeks[currentWeek(st)]}; se desplazan si te retrasas.</p>
+          <button onClick={() => go('routines')} className="tap mt-3 h-11 w-full rounded-pill bg-card2 text-[14px] font-semibold">Ver rutinas</button>
         </section>
       )}
 
@@ -122,7 +128,7 @@ export default function Plan({ go }) {
         <h2 className="text-[16px]">Semanas de descarga</h2>
         <ul className="mt-2 space-y-1 text-[14px]">
           {deloads.filter((w) => w.sun >= todayIso).map((w) => (
-            <li key={w.mon} className="flex justify-between"><span>{w.label}{w.mon > (startIso ?? '9999') ? ` · ${NEXT.short}` : ''}</span><span className="text-muted">{fmtShort(w.mon)} – {fmtShort(w.sun)}</span></li>
+            <li key={w.mon} className="flex justify-between"><span>{w.label}</span><span className="text-muted">{fmtShort(w.mon)} – {fmtShort(w.sun)}</span></li>
           ))}
           {!deloads.some((w) => w.sun >= todayIso) && <li className="text-muted">Ninguna pendiente.</li>}
         </ul>

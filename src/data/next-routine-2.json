@@ -1,0 +1,647 @@
+{
+ "generatedFrom": "make-next-routine-2.mjs",
+ "queueOrder": 2,
+ "title": "Rutina Josema/Ibon",
+ "short": "Josema",
+ "weeks": [
+  "Semana 1",
+  "Semana 2",
+  "Semana 3",
+  "Semana 4",
+  "Descarga 1",
+  "Semana 5",
+  "Semana 6",
+  "Semana 7",
+  "Semana 8"
+ ],
+ "days": [
+  {
+   "id": "n2d1",
+   "n": 1,
+   "name": "Espalda - Trapecio - Bíceps",
+   "exercises": [
+    {
+     "id": "n2d1e1",
+     "muscle": "Espalda",
+     "name": "Jalón al pecho agarre neutro",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "1 a 3",
+     "restSec": 180,
+     "history": [],
+     "seed": {
+      "weight": 68,
+      "reps": 10,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d1e2",
+     "muscle": "Espalda",
+     "name": "Remo en T",
+     "sets": 4,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 240,
+     "history": [],
+     "seed": {
+      "weight": 40,
+      "reps": 10,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d1e3",
+     "muscle": "Espalda",
+     "name": "Pullover con cuerda",
+     "sets": 3,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 90,
+     "history": [],
+     "seed": {
+      "weight": 30,
+      "reps": 15,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d1e4",
+     "muscle": "Trapecio",
+     "name": "Elevaciones de hombro",
+     "sets": 3,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 120,
+     "history": [],
+     "seed": {
+      "weight": 55,
+      "reps": 16,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d1e5",
+     "muscle": "Hombro",
+     "name": "Contractora inversa",
+     "sets": 3,
+     "repText": "12 a 16",
+     "repMin": 12,
+     "repMax": 16,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 60,
+     "history": [],
+     "seed": {
+      "weight": 32,
+      "reps": 14,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d1e6",
+     "muscle": "Biceps",
+     "name": "Curl con mancuernas de pie unilateral",
+     "sets": 3,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 150,
+     "history": [],
+     "seed": {
+      "weight": 17.5,
+      "reps": 6,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d1e7",
+     "muscle": "Biceps",
+     "name": "Curl martillo de pie unilateral",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 120,
+     "history": [],
+     "seed": {
+      "weight": 17.5,
+      "reps": 12,
+      "from": "fin Feb 2027"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n2d2",
+   "n": 2,
+   "name": "Pierna",
+   "exercises": [
+    {
+     "id": "n2d2e1",
+     "muscle": "Pierna",
+     "name": "Extensor de cuadriceps",
+     "sets": 3,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 120,
+     "history": []
+    },
+    {
+     "id": "n2d2e2",
+     "muscle": "Pierna",
+     "name": "Curl femoral",
+     "sets": 3,
+     "repText": "10 a 15",
+     "repMin": 10,
+     "repMax": 15,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 150,
+     "history": []
+    },
+    {
+     "id": "n2d2e3",
+     "muscle": "Pierna",
+     "name": "Aductores en maquina",
+     "sets": 3,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 2",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n2d2e4",
+     "muscle": "Pierna",
+     "name": "Sentadilla Hack / Pendular",
+     "sets": 4,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 240,
+     "history": []
+    },
+    {
+     "id": "n2d2e5",
+     "muscle": "Pierna",
+     "name": "Peso muerto rumano",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 180,
+     "history": []
+    },
+    {
+     "id": "n2d2e6",
+     "muscle": "Pierna",
+     "name": "Gemelo en prensa",
+     "sets": 4,
+     "repText": "12 a 16",
+     "repMin": 12,
+     "repMax": 16,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 60,
+     "history": []
+    }
+   ]
+  },
+  {
+   "id": "n2d3",
+   "n": 3,
+   "name": "Pecho - Hombro - Tríceps",
+   "exercises": [
+    {
+     "id": "n2d3e1",
+     "muscle": "Pecho",
+     "name": "Press inclinado multipower",
+     "sets": 3,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 240,
+     "history": [],
+     "seed": {
+      "weight": 20,
+      "reps": 7,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d3e2",
+     "muscle": "Pecho",
+     "name": "Superior en palanca agarre neutro",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 180,
+     "history": [],
+     "seed": {
+      "weight": 35,
+      "reps": 7,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d3e3",
+     "muscle": "Pecho",
+     "name": "Contractora/Aperturas laterales",
+     "sets": 3,
+     "repText": "12 a 16",
+     "repMin": 12,
+     "repMax": 16,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 90,
+     "history": [],
+     "seed": {
+      "weight": 66,
+      "reps": 16,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d3e4",
+     "muscle": "Hombro",
+     "name": "Elevaciones laterales en palanca",
+     "sets": 4,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 90,
+     "history": [],
+     "seed": {
+      "weight": 27.5,
+      "reps": 13,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d3e5",
+     "muscle": "Triceps",
+     "name": "Extensor de codo polea baja katana",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 150,
+     "history": [],
+     "seed": {
+      "weight": 36,
+      "reps": 10,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d3e6",
+     "muscle": "Triceps",
+     "name": "Extensor de codo polea alta rodillas",
+     "sets": 2,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 150,
+     "history": [],
+     "seed": {
+      "weight": 45,
+      "reps": 11,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d3e7",
+     "muscle": "Triceps",
+     "name": "Fondos en paralelas",
+     "sets": 2,
+     "repText": "fallo",
+     "repMin": 0,
+     "repMax": null,
+     "failure": true,
+     "rir": "",
+     "restSec": 45,
+     "history": []
+    }
+   ]
+  },
+  {
+   "id": "n2d4",
+   "n": 4,
+   "name": "Espalda - Hombro - Bíceps",
+   "exercises": [
+    {
+     "id": "n2d4e1",
+     "muscle": "Espalda",
+     "name": "Remo unilateral en polea",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 3",
+     "restSec": 180,
+     "history": [],
+     "seed": {
+      "weight": 66,
+      "reps": 8,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d4e2",
+     "muscle": "Espalda",
+     "name": "Remo en T",
+     "sets": 3,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 180,
+     "history": [],
+     "seed": {
+      "weight": 40,
+      "reps": 10,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d4e3",
+     "muscle": "Espalda",
+     "name": "Jalón al pecho agarre neutro",
+     "sets": 3,
+     "repText": "12 a 16",
+     "repMin": 12,
+     "repMax": 16,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 60,
+     "history": [],
+     "seed": {
+      "weight": 68,
+      "reps": 10,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d4e4",
+     "muscle": "Espalda",
+     "name": "Extensión lumbar en banco",
+     "sets": 3,
+     "repText": "10 a 15",
+     "repMin": 10,
+     "repMax": 15,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n2d4e5",
+     "muscle": "Trapecio",
+     "name": "Elevaciones de hombro",
+     "sets": 2,
+     "repText": "12 a 16",
+     "repMin": 12,
+     "repMax": 16,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 90,
+     "history": [],
+     "seed": {
+      "weight": 55,
+      "reps": 16,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d4e6",
+     "muscle": "Biceps",
+     "name": "Spider curl barra Z",
+     "sets": 3,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 150,
+     "history": [],
+     "seed": {
+      "weight": 10,
+      "reps": 10,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d4e7",
+     "muscle": "Biceps",
+     "name": "Curl de bíceps Scott",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 120,
+     "history": [],
+     "seed": {
+      "weight": 32,
+      "reps": 10,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d4e8",
+     "muscle": "Biceps",
+     "name": "Curl martillo de pie unilateral",
+     "sets": 2,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 90,
+     "history": [],
+     "seed": {
+      "weight": 17.5,
+      "reps": 12,
+      "from": "fin Feb 2027"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n2d5",
+   "n": 5,
+   "name": "Pecho - Hombro - Tríceps",
+   "exercises": [
+    {
+     "id": "n2d5e1",
+     "muscle": "Pecho",
+     "name": "Press inclinado con mancuernas",
+     "sets": 3,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 180,
+     "history": [],
+     "seed": {
+      "weight": 22.5,
+      "reps": 8,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d5e2",
+     "muscle": "Pecho",
+     "name": "Superior en palanca agarre abierto",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 180,
+     "history": []
+    },
+    {
+     "id": "n2d5e3",
+     "muscle": "Pecho",
+     "name": "Contractora/Aperturas laterales",
+     "sets": 3,
+     "repText": "10 a 14",
+     "repMin": 10,
+     "repMax": 14,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 60,
+     "history": [],
+     "seed": {
+      "weight": 66,
+      "reps": 16,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d5e4",
+     "muscle": "Hombro",
+     "name": "Elevaciones laterales en palanca",
+     "sets": 4,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 90,
+     "history": [],
+     "seed": {
+      "weight": 27.5,
+      "reps": 13,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d5e5",
+     "muscle": "Hombro",
+     "name": "Contractora inversa",
+     "sets": 2,
+     "repText": "12 a 16",
+     "repMin": 12,
+     "repMax": 16,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 60,
+     "history": [],
+     "seed": {
+      "weight": 32,
+      "reps": 14,
+      "from": "fin Feb 2027"
+     }
+    },
+    {
+     "id": "n2d5e6",
+     "muscle": "Triceps",
+     "name": "Extensor de codo polea baja",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 150,
+     "history": []
+    },
+    {
+     "id": "n2d5e7",
+     "muscle": "Triceps",
+     "name": "Press frances con mancuerna",
+     "sets": 3,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n2d5e8",
+     "muscle": "Triceps",
+     "name": "Extensor de codo polea alta tumbado",
+     "sets": 2,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 150,
+     "history": []
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "Pierna en Día 2: Hack primero, extensor, femoral, aductores y gemelos. Sin abdomen.",
+  "9 semanas: 4 + descarga + 4. Pesos de partida desde la rutina actual.",
+  "Después viene la Rutina Josema/Ibon (nueva 2) y luego la de 5 días del texto (nueva 3)."
+ ]
+}

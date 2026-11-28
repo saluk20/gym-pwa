@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import { dayById, suggestionFor, stepOf, weeks, cursorOf, weekComplete, lastWeekIndex, DEFAULT_WEEK } from './program.js';
+import { dayById, suggestionFor, stepOf, weeks, cursorOf, weekComplete, lastWeekIndex, DEFAULT_WEEK, ROUTINE_IDS } from './program.js';
+import { rirForSet } from './rir.js';
 import { weekKey } from './plan.js';
 import { anchorAfter, currentMonday, addDays, mondayOf, iso } from './schedule.js';
 import { armAlarm, disarmAlarm } from './feedback.js';
@@ -57,7 +58,24 @@ export const actions = {
   startSession(dayId) {
     // Retoma la sesión abierta de ESTE día; las abiertas de otros días sin series hechas se descartan, las demás se conservan.
     const same = state.sessions.find((x) => !x.finishedAt && x.dayId === dayId);
-    if (same) return same.id;
+    if (same) {
+      const day = dayById(dayId);
+      let patched = false;
+      const sets = { ...same.sets };
+      for (const ex of day.exercises) {
+        const arr = sets[ex.id];
+        if (!arr) continue;
+        sets[ex.id] = arr.map((row, i) => {
+          if (row.rir != null || row.done) return row;
+          const rir = rirForSet(ex, i, arr.length);
+          if (rir == null) return row;
+          patched = true;
+          return { ...row, rir };
+        });
+      }
+      if (patched) patchSession(same.id, (s) => ({ ...s, sets }));
+      return same.id;
+    }
     const keep = state.sessions.filter((x) => x.finishedAt || Object.values(x.sets).some((a) => a.some((r) => r.done)));
     if (keep.length !== state.sessions.length) commit({ ...state, sessions: keep });
     const day = dayById(dayId);
@@ -67,7 +85,12 @@ export const actions = {
     for (const ex of day.exercises) {
       const sug = suggestionFor(ex, day, state);
       const n = soft ? Math.max(1, ex.sets - 1) : ex.sets; // modo Suave: −1 serie, mismo peso
-      sets[ex.id] = Array.from({ length: n }, () => ({ w: sug.weight, r: sug.reps, done: false }));
+      sets[ex.id] = Array.from({ length: n }, (_, i) => ({
+        w: sug.weight,
+        r: sug.reps,
+        rir: rirForSet(ex, i, n) ?? undefined,
+        done: false,
+      }));
       const wr = warmupRows(day, ex, sug.weight, stepOf(ex, state.settings));
       if (wr) warm[ex.id] = wr;
     }
@@ -107,8 +130,8 @@ export const actions = {
   addSet(sid, exId) {
     patchSession(sid, (s) => {
       const arr = s.sets[exId];
-      const last = arr[arr.length - 1] ?? { w: 0, r: 8 };
-      return { ...s, sets: { ...s.sets, [exId]: [...arr, { w: last.w, r: last.r, done: false }] } };
+      const last = arr[arr.length - 1] ?? { w: 0, r: 8, rir: undefined };
+      return { ...s, sets: { ...s.sets, [exId]: [...arr, { w: last.w, r: last.r, rir: last.rir, done: false }] } };
     });
   },
   removeSet(sid, exId) {
@@ -162,6 +185,7 @@ export const actions = {
   },
   /** Cambia de rutina (solo con la actual terminada). La app se recarga para cargar los días de la nueva; empieza en la semana 1. */
   activateRoutine(id) {
+    if (!ROUTINE_IDS.includes(id) || id === 'current') return;
     if (state.sessions.some((x) => !x.finishedAt)) actions.discardOpenSessions();
     const start = addDays(currentMonday(state.settings, state.settings.weekIndex), 7 * (lastWeekIndex - state.settings.weekIndex + 1));
     const today = iso(mondayOf(Date.now()));

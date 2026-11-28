@@ -1,18 +1,42 @@
 // Estado derivado del programa: semana actual por día, siguiente día, métricas semanales.
 import currentRoutine from '../data/routine.json' with { type: 'json' };
 import nextRoutine from '../data/next-routine.json' with { type: 'json' };
+import nextRoutine2 from '../data/next-routine-2.json' with { type: 'json' };
+import nextRoutine3 from '../data/next-routine-3.json' with { type: 'json' };
 import { lastPerformance, suggest, DEFAULT_STEP } from './progression.js';
 import { keyOf } from './exkey.js';
 import { currentMonday, nextStartIso, routineWeeks, addDays } from './schedule.js';
 
+export const ROUTINE_IDS = ['current', 'next', 'next2', 'next3'];
+const ROUTINES = { current: currentRoutine, next: nextRoutine, next2: nextRoutine2, next3: nextRoutine3 };
+
 /** Rutina activa: la elige el ajuste `activeRoutine` (se lee al cargar; al cambiarla la app se recarga). */
 const stored = (() => { try { return JSON.parse(globalThis.localStorage?.getItem('gym-pwa:v1'))?.settings?.activeRoutine; } catch { return null; } })();
-export const ACTIVE_ID = stored === 'next' ? 'next' : 'current';
-export const routineOf = (id) => (id === 'next' ? nextRoutine : currentRoutine);
+export const ACTIVE_ID = ROUTINE_IDS.includes(stored) ? stored : 'current';
+
+export const routineOf = (id) => ROUTINES[id] ?? currentRoutine;
+export const routineIdOfEx = (exId) => {
+  if (exId.startsWith('n3')) return 'next3';
+  if (exId.startsWith('n2')) return 'next2';
+  if (exId.startsWith('n')) return 'next';
+  return 'current';
+};
+
+/** Rutinas pendientes tras la activa (orden: nueva 1 → Josema → texto 2028). */
+export function queueAfter(activeId = ACTIVE_ID) {
+  const i = ROUTINE_IDS.indexOf(activeId);
+  if (i < 0) return [];
+  return ROUTINE_IDS.slice(i + 1).map((id) => ({ id, routine: ROUTINES[id] }));
+}
+
 const routine = routineOf(ACTIVE_ID);
 export const { days, weeks } = routine;
 for (const d of days) for (const e of d.exercises) e.key = keyOf(e.name);
-export const NEXT = nextRoutine;
+
+const nextMeta = queueAfter()[0] ?? null;
+export const NEXT_ID = nextMeta?.id ?? null;
+export const NEXT = nextMeta?.routine ?? null;
+
 export const CURRENT = currentRoutine;
 export const dayById = (id) => days.find((d) => d.id === id);
 export const exById = (id) => days.flatMap((d) => d.exercises).find((e) => e.id === id);
@@ -37,7 +61,7 @@ export const nextDay = (state) => days.find((d) => !dayDone(d, state)) ?? days[0
 /** Si todos los días están hechos en la semana actual, pasa a la siguiente. */
 export const weekComplete = (state) => days.every((d) => dayDone(d, state));
 export const lastWeekIndex = LAST_WEEK;
-/** La rutina actual terminó: última semana alcanzada y todos sus días hechos. */
+/** La rutina activa terminó: última semana alcanzada y todos sus días hechos. */
 export const routineFinished = (state) => weekComplete(state) && currentWeek(state) >= LAST_WEEK;
 
 export const stepOf = (ex, settings) => settings.steps?.[ex.id] ?? DEFAULT_STEP;
@@ -100,10 +124,17 @@ export function weekStats(sessions, now = Date.now()) {
   };
 }
 
-/** Fechas del programa: semanas de la rutina activa y, si aún no acabó, de la siguiente (con su día de inicio). */
+/** Fechas del programa: semanas activas y cola de rutinas con inicios encadenados. */
 export function schedule(state, now = Date.now()) {
   const wi = currentWeek(state);
   const mine = routineWeeks(weeks, addDays(currentMonday(state.settings, wi, now), -7 * wi));
-  const nextStart = ACTIVE_ID === 'current' ? nextStartIso(state.settings, wi, LAST_WEEK, now) : null;
-  return { mine, nextStart, next: nextStart ? routineWeeks(nextRoutine.weeks, nextStart) : [] };
+  const pending = queueAfter();
+  if (!pending.length) return { mine, nextStart: null, next: [], queue: [] };
+  let cursor = nextStartIso(state.settings, wi, LAST_WEEK, now);
+  const queue = pending.map(({ id, routine: rt }) => {
+    const entry = { id, title: rt.title, start: cursor, weeks: routineWeeks(rt.weeks, cursor) };
+    cursor = addDays(cursor, 7 * rt.weeks.length);
+    return entry;
+  });
+  return { mine, nextStart: queue[0].start, next: queue[0].weeks, queue };
 }

@@ -8,6 +8,20 @@ import { ChevronLeft, CheckIcon, PlusIcon, MinusIcon } from '../components/Icons
 
 const STEPS = [1, 1.25, 2, 2.5, 5];
 
+function RirStepper({ value, onChange }) {
+  const v = value ?? 0;
+  return (
+    <div className="flex flex-col items-center" role="group" aria-label="RIR">
+      <span className="mb-0.5 text-[9px] font-semibold uppercase text-muted">RIR</span>
+      <div className="flex items-center">
+        <button type="button" onClick={() => onChange(Math.max(0, v - 1))} aria-label="Menos RIR" className="tap grid h-9 w-9 place-items-center rounded-full bg-card2 text-[16px]">−</button>
+        <span className="w-7 text-center text-[17px] font-semibold tabular-nums">{v}</span>
+        <button type="button" onClick={() => onChange(Math.min(5, v + 1))} aria-label="Más RIR" className="tap grid h-9 w-9 place-items-center rounded-full bg-card2 text-[16px]">+</button>
+      </div>
+    </div>
+  );
+}
+
 /** − valor + ; el valor también se puede teclear. */
 function Stepper({ value, step, onChange, label, wide }) {
   const [txt, setTxt] = useState(null);
@@ -85,6 +99,7 @@ function ExerciseCard({ ex, day, session, state, onSetDone }) {
               <Stepper label="Peso" wide value={r.w} step={step} onChange={(w) => actions.updateSet(session.id, ex.id, i, { w })} />
             </div>
             <Stepper label="Repeticiones" value={r.r} step={1} onChange={(v) => actions.updateSet(session.id, ex.id, i, { r: v })} />
+            <RirStepper value={r.rir} onChange={(rir) => actions.updateSet(session.id, ex.id, i, { rir })} />
             <button
               onClick={() => onSetDone(ex, i)} aria-pressed={r.done} aria-label={r.done ? 'Desmarcar serie' : 'Completar serie'}
               className={`tap grid h-12 w-12 shrink-0 place-items-center rounded-full ${r.done ? 'bg-brand text-onbrand' : 'border-2 border-brand/40 text-brand'}`}>

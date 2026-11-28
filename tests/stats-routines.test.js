@@ -19,7 +19,7 @@ test('Stats une rutinas antiguas, Excel actual y sesiones de la app en un ejerci
   const base = pointsFor(key);
   const rids = new Set(base.map((p) => p.rid));
   assert.ok(rids.has('old-3') && rids.has('current'), 'old-3 y actual presentes');
-  const idNext = next.days[0].exercises.find((e) => keyOf(e.name) === key).id;
+  const idNext = next.days.flatMap((d) => d.exercises).find((e) => keyOf(e.name) === key).id;
   const s = { id: 's1', dayId: 'n1', weekIndex: 0, finishedAt: Date.now(), sets: { [idNext]: [{ w: 55, r: 9, done: true }] } };
   const withApp = pointsFor(key, [s]);
   assert.equal(withApp.length, base.length + 1);

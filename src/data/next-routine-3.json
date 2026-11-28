@@ -1,0 +1,444 @@
+{
+ "generatedFrom": "make-next-routine-3.mjs",
+ "queueOrder": 3,
+ "title": "Rutina 2028 · texto 5 días",
+ "short": "2028",
+ "weeks": [
+  "Semana 1",
+  "Semana 2",
+  "Semana 3",
+  "Semana 4",
+  "Descarga 1",
+  "Semana 5",
+  "Semana 6",
+  "Semana 7",
+  "Semana 8"
+ ],
+ "days": [
+  {
+   "id": "n3d1",
+   "n": 1,
+   "name": "Torso · pecho inferior · espalda alta · brazos",
+   "exercises": [
+    {
+     "id": "n3d1e1",
+     "muscle": "Pecho",
+     "name": "Superior en palanca agarre abierto (énfasis declive)",
+     "sets": 3,
+     "repText": "6 a 10",
+     "repMin": 6,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 240,
+     "history": []
+    },
+    {
+     "id": "n3d1e2",
+     "muscle": "Espalda",
+     "name": "Remo en máquina agarre prono",
+     "sets": 3,
+     "repText": "6 a 10",
+     "repMin": 6,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 240,
+     "history": []
+    },
+    {
+     "id": "n3d1e3",
+     "muscle": "Pecho",
+     "name": "Aperturas con mancuernas",
+     "sets": 2,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 120,
+     "history": []
+    },
+    {
+     "id": "n3d1e4",
+     "muscle": "Hombro",
+     "name": "Elevaciones laterales con mancuernas",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n3d1e5",
+     "muscle": "Biceps",
+     "name": "Curl bayesiano en polea unilateral",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 150,
+     "history": []
+    },
+    {
+     "id": "n3d1e6",
+     "muscle": "Triceps",
+     "name": "Extensor de codo polea alta",
+     "sets": 3,
+     "repText": "6 a 10",
+     "repMin": 6,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 150,
+     "history": []
+    }
+   ]
+  },
+  {
+   "id": "n3d2",
+   "n": 2,
+   "name": "Pierna A · monoarticulares + cuádriceps",
+   "exercises": [
+    {
+     "id": "n3d2e1",
+     "muscle": "Pierna",
+     "name": "Aductores en maquina",
+     "sets": 2,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n3d2e2",
+     "muscle": "Pierna",
+     "name": "Extensor de cuadriceps",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 150,
+     "history": []
+    },
+    {
+     "id": "n3d2e3",
+     "muscle": "Pierna",
+     "name": "Curl femoral",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 150,
+     "history": []
+    },
+    {
+     "id": "n3d2e4",
+     "muscle": "Pierna",
+     "name": "Sentadilla Hack / Pendular",
+     "sets": 3,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 240,
+     "history": []
+    },
+    {
+     "id": "n3d2e5",
+     "muscle": "Pierna",
+     "name": "Peso muerto rumano",
+     "sets": 2,
+     "repText": "6 a 8",
+     "repMin": 6,
+     "repMax": 8,
+     "failure": false,
+     "rir": "1 a 2",
+     "restSec": 180,
+     "history": []
+    },
+    {
+     "id": "n3d2e6",
+     "muscle": "Pierna",
+     "name": "Gemelo en prensa",
+     "sets": 4,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 60,
+     "history": []
+    }
+   ]
+  },
+  {
+   "id": "n3d3",
+   "n": 3,
+   "name": "Empuje · pecho superior · hombro 3D · tríceps",
+   "exercises": [
+    {
+     "id": "n3d3e1",
+     "muscle": "Pecho",
+     "name": "Press inclinado con mancuernas",
+     "sets": 3,
+     "repText": "6 a 10",
+     "repMin": 6,
+     "repMax": 10,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 240,
+     "history": [],
+     "seed": {
+      "weight": 22.5,
+      "reps": 8,
+      "from": "fin Josema"
+     }
+    },
+    {
+     "id": "n3d3e2",
+     "muscle": "Hombro",
+     "name": "Elevaciones laterales en polea",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n3d3e3",
+     "muscle": "Pecho",
+     "name": "Cruces en polea con banco 90°",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n3d3e4",
+     "muscle": "Triceps",
+     "name": "Press frances con mancuerna",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 1",
+     "restSec": 120,
+     "history": []
+    },
+    {
+     "id": "n3d3e5",
+     "muscle": "Triceps",
+     "name": "Extensor de codo unilateral en polea",
+     "sets": 2,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 120,
+     "history": []
+    }
+   ]
+  },
+  {
+   "id": "n3d4",
+   "n": 4,
+   "name": "Tirón · dorsal · espalda alta · bíceps",
+   "exercises": [
+    {
+     "id": "n3d4e1",
+     "muscle": "Espalda",
+     "name": "Jalón al pecho agarre neutro",
+     "sets": 3,
+     "repText": "6 a 10",
+     "repMin": 6,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 180,
+     "history": [],
+     "seed": {
+      "weight": 68,
+      "reps": 10,
+      "from": "fin Josema"
+     }
+    },
+    {
+     "id": "n3d4e2",
+     "muscle": "Espalda",
+     "name": "Jalón inclinado hacia atrás",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 180,
+     "history": []
+    },
+    {
+     "id": "n3d4e3",
+     "muscle": "Hombro",
+     "name": "Pájaros en polea unilateral",
+     "sets": 3,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": []
+    },
+    {
+     "id": "n3d4e4",
+     "muscle": "Biceps",
+     "name": "Curl con mancuernas de pie unilateral",
+     "sets": 3,
+     "repText": "6 a 10",
+     "repMin": 6,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 150,
+     "history": [],
+     "seed": {
+      "weight": 17.5,
+      "reps": 6,
+      "from": "fin Josema"
+     }
+    },
+    {
+     "id": "n3d4e5",
+     "muscle": "Biceps",
+     "name": "Curl predicador unilateral",
+     "sets": 2,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 120,
+     "history": []
+    }
+   ]
+  },
+  {
+   "id": "n3d5",
+   "n": 5,
+   "name": "Pierna B · posterior · glúteo · extra lateral",
+   "exercises": [
+    {
+     "id": "n3d5e1",
+     "muscle": "Hombro",
+     "name": "Elevaciones laterales en palanca",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": [],
+     "seed": {
+      "weight": 27.5,
+      "reps": 13,
+      "from": "fin Josema"
+     }
+    },
+    {
+     "id": "n3d5e2",
+     "muscle": "Pierna",
+     "name": "Curl femoral",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 150,
+     "history": []
+    },
+    {
+     "id": "n3d5e3",
+     "muscle": "Pierna",
+     "name": "Prensa de pierna",
+     "sets": 3,
+     "repText": "6 a 10",
+     "repMin": 6,
+     "repMax": 10,
+     "failure": false,
+     "rir": "2 a 0",
+     "restSec": 240,
+     "history": []
+    },
+    {
+     "id": "n3d5e4",
+     "muscle": "Pierna",
+     "name": "Zancadas caminando",
+     "sets": 3,
+     "repText": "8 a 10",
+     "repMin": 8,
+     "repMax": 10,
+     "failure": false,
+     "rir": "1 a 0",
+     "restSec": 180,
+     "history": []
+    },
+    {
+     "id": "n3d5e5",
+     "muscle": "Pierna",
+     "name": "Extensor de cuadriceps",
+     "sets": 2,
+     "repText": "10 a 12",
+     "repMin": 10,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 120,
+     "history": []
+    },
+    {
+     "id": "n3d5e6",
+     "muscle": "Pierna",
+     "name": "Gemelo en prensa",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 60,
+     "history": []
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "Rutina nueva 3: tu plan de 5 días (los descansos D3/D7 del texto no son días en la app).",
+  "Actívala al terminar la Rutina Josema/Ibon. Inicio estimado ~mediados 2028 si sigues el calendario.",
+  "Incluye press convergente tipo declive (palanca), EMG pierna, laterales en 3 frecuencias, etc.",
+  "9 semanas: 4 + descarga + 4. Sin abdomen."
+ ]
+}
