@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore, actions } from '../lib/store.js';
 import { recommend, appliedMode, MODES, MODE_HINT, iso, weekKey } from '../lib/plan.js';
-import { weeks, currentWeek, lastWeekIndex, schedule } from '../lib/program.js';
+import { weeks, currentWeek, lastWeekIndex, schedule, routineOf, ACTIVE_ID } from '../lib/program.js';
 import { daysUntil, fmtLong, fmtShort } from '../lib/schedule.js';
 import { ChevronLeft, ChevronRight, PlusIcon, StarIcon, TrashIcon } from '../components/Icons.jsx';
 
@@ -71,7 +71,10 @@ export default function Plan({ go }) {
   const applied = appliedMode(st.modes);
   const sch = schedule(st);
   const startIso = sch.nextStart;
-  const deloads = [...sch.mine, ...sch.queue.flatMap((q) => q.weeks)].filter((w) => w.deload);
+  const deloads = [
+    ...sch.mine.filter((w) => w.deload).map((w) => ({ ...w, routineTitle: routineOf(ACTIVE_ID).title })),
+    ...sch.queue.flatMap((q) => q.deloadWeeks.map((w) => ({ ...w, routineTitle: q.title }))),
+  ];
   const todayIso = iso(Date.now());
   const upcoming = events.filter((e) => (e.endDate || e.date) >= iso(Date.now()));
 
@@ -113,7 +116,12 @@ export default function Plan({ go }) {
             {sch.queue.map((q, i) => (
               <li key={q.id}>
                 <p className="text-[15px] font-semibold">{i + 1}. {q.title}</p>
-                <p className="text-[13px] capitalize text-muted">{fmtLong(q.start)}{i === 0 && daysUntil(q.start) > 0 ? ` · en ${daysUntil(q.start)} días` : ''}</p>
+                <p className="text-[13px] text-muted capitalize">{fmtLong(q.start)} → {fmtLong(q.end)}</p>
+                <p className="text-[12px] text-muted">
+                  {q.calendarWeeks} semanas de calendario (incl. {q.deloadWeeks.length} descarga)
+                  {q.deloadWeeks.map((d) => ` · ${d.label}: ${fmtShort(d.mon)}–${fmtShort(d.sun)}`).join('')}
+                  {i === 0 && daysUntil(q.start) > 0 ? ` · empieza en ${daysUntil(q.start)} días` : ''}
+                </p>
               </li>
             ))}
           </ul>
@@ -128,7 +136,7 @@ export default function Plan({ go }) {
         <h2 className="text-[16px]">Semanas de descarga</h2>
         <ul className="mt-2 space-y-1 text-[14px]">
           {deloads.filter((w) => w.sun >= todayIso).map((w) => (
-            <li key={w.mon} className="flex justify-between"><span>{w.label}</span><span className="text-muted">{fmtShort(w.mon)} – {fmtShort(w.sun)}</span></li>
+            <li key={`${w.mon}-${w.routineTitle}`} className="flex justify-between gap-2"><span className="min-w-0 truncate">{w.label} · {w.routineTitle}</span><span className="shrink-0 text-muted">{fmtShort(w.mon)} – {fmtShort(w.sun)}</span></li>
           ))}
           {!deloads.some((w) => w.sun >= todayIso) && <li className="text-muted">Ninguna pendiente.</li>}
         </ul>

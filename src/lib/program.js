@@ -5,7 +5,7 @@ import nextRoutine2 from '../data/next-routine-2.json' with { type: 'json' };
 import nextRoutine3 from '../data/next-routine-3.json' with { type: 'json' };
 import { lastPerformance, suggest, DEFAULT_STEP } from './progression.js';
 import { keyOf } from './exkey.js';
-import { currentMonday, nextStartIso, routineWeeks, addDays } from './schedule.js';
+import { currentMonday, nextStartIso, routineWeeks, routineSpan, addDays } from './schedule.js';
 
 export const ROUTINE_IDS = ['current', 'next', 'next2', 'next3'];
 const ROUTINES = { current: currentRoutine, next: nextRoutine, next2: nextRoutine2, next3: nextRoutine3 };
@@ -132,9 +132,9 @@ export function schedule(state, now = Date.now()) {
   if (!pending.length) return { mine, nextStart: null, next: [], queue: [] };
   let cursor = nextStartIso(state.settings, wi, LAST_WEEK, now);
   const queue = pending.map(({ id, routine: rt }) => {
-    const entry = { id, title: rt.title, start: cursor, weeks: routineWeeks(rt.weeks, cursor) };
-    cursor = addDays(cursor, 7 * rt.weeks.length);
-    return entry;
+    const span = routineSpan(cursor, rt.weeks);
+    cursor = span.nextStart;
+    return { id, title: rt.title, short: rt.short, ...span };
   });
   return { mine, nextStart: queue[0].start, next: queue[0].weeks, queue };
 }

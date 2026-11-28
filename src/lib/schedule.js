@@ -20,6 +20,19 @@ export const anchorAfter = (settings, fromIdx, toIdx, manual, now = Date.now()) 
 
 /** Semanas de una rutina con sus fechas: [{ label, mon, sun, deload }]. */
 export const routineWeeks = (weeks, firstMon) => weeks.map((label, i) => ({ label, mon: addDays(firstMon, 7 * i), sun: addDays(firstMon, 7 * i + 6), deload: /^Descarga/i.test(label) }));
+/** Inicio, fin (domingo última semana) y lunes siguiente. Cada entrada de `weeks` (incl. descarga) = 1 semana natural. */
+export function routineSpan(start, weekLabels) {
+  const n = weekLabels.length;
+  const weeks = routineWeeks(weekLabels, start);
+  return {
+    start,
+    end: addDays(start, 7 * n - 1),
+    nextStart: addDays(start, 7 * n),
+    calendarWeeks: n,
+    deloadWeeks: weeks.filter((w) => w.deload),
+    weeks,
+  };
+}
 /** Lunes en que empieza la rutina siguiente: el posterior al final de la última semana. */
 export const nextStartIso = (settings, weekIndex, lastIndex, now = Date.now()) => addDays(currentMonday(settings, weekIndex, now), 7 * (lastIndex - weekIndex + 1));
 

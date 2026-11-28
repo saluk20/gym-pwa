@@ -55,7 +55,11 @@ function QueuedRoutine({ routineId, onBack }) {
     <div className="px-5 pt-safe pb-nav">
       <button onClick={onBack} className="tap mt-4 text-[14px] font-semibold text-brand">← Rutinas</button>
       <h1 className="mt-2 text-[24px] leading-tight">{rt.title}</h1>
-      <p className="text-[13px] capitalize text-muted">Empieza {fmtLong(start)} · {rt.weeks.length} semanas ({rt.weeks.filter((w) => /^Descarga/i.test(w)).length} descarga{deloadWeeks.map((w) => ` · ${fmtShort(w.mon)}`).join('')})</p>
+      <p className="text-[13px] capitalize text-muted">
+        {slot ? `${fmtLong(slot.start)} → ${fmtLong(slot.end)}` : `Empieza ${fmtLong(start)}`}
+        {' · '}{slot?.calendarWeeks ?? rt.weeks.length} sem. calendario (incl. descarga
+        {(slot?.deloadWeeks ?? deloadWeeks).map((w) => ` ${fmtShort(w.mon)}–${fmtShort(w.sun)}`).join(', ') || ' —'})
+      </p>
 
       <section className="card mt-4 p-4">
         <h2 className="text-[15px]">Resumen</h2>
@@ -157,7 +161,8 @@ function Active({ openWorkout, onOld }) {
                 <button onClick={() => onOld(q.id)} className="tap card flex w-full items-center justify-between p-4 text-left">
                   <div className="min-w-0">
                     <p className="truncate text-[16px] font-semibold">{i + 1}. {q.title}</p>
-                    <p className="text-[13px] capitalize text-muted">Empieza {fmtLong(q.start)}</p>
+                    <p className="text-[13px] capitalize text-muted">{fmtLong(q.start)} → {fmtLong(q.end)}</p>
+                    <p className="text-[12px] text-muted">{q.calendarWeeks} sem. (incl. descarga {q.deloadWeeks.map((d) => `${fmtShort(d.mon)}`).join(', ')})</p>
                   </div>
                   <span className="text-muted">›</span>
                 </button>
