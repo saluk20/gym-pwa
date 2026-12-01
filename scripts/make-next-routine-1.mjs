@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import { keyOf } from '../src/lib/exkey.js';
 const cur = JSON.parse(fs.readFileSync(new URL('../src/data/routine.json', import.meta.url), 'utf8'));
 
-const weeks = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4', 'Descarga 1', 'Semana 5', 'Semana 6', 'Semana 7', 'Semana 8'];
+// 2 mesociclos de 8 semanas con los mismos ejercicios: S1 calibración · S2–5 acumulación · S6–7 choque · descarga al final de cada uno.
+const weeks = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4', 'Semana 5', 'Semana 6', 'Semana 7', 'Descarga 1', 'Semana 9', 'Semana 10', 'Semana 11', 'Semana 12', 'Semana 13', 'Semana 14', 'Semana 15', 'Descarga 2'];
 
 const SPEC = [
   ['Espalda - Trapecio - Bíceps', [
@@ -77,7 +78,7 @@ const out = {
   changes: [
     'Rutina nueva 1 en la cola: la que acordamos para el 15 feb 2027 (antes de la mutación por vídeos).',
     'Pierna en Día 2: Hack primero, extensor, femoral, aductores y gemelos. Sin abdomen.',
-    '9 semanas: 4 + descarga + 4. Pesos de partida desde la rutina actual.',
+    '16 semanas: 2 mesociclos de 8 (semanas 1–7 y descarga, semanas 9–15 y descarga) con los mismos ejercicios. Pesos de partida desde la rutina actual.',
     'Después viene la Rutina Josema/Ibon (nueva 2) y luego la de 5 días del texto (nueva 3).',
   ],
 };

@@ -8,11 +8,18 @@
   "Semana 2",
   "Semana 3",
   "Semana 4",
-  "Descarga 1",
   "Semana 5",
   "Semana 6",
   "Semana 7",
-  "Semana 8"
+  "Descarga 1",
+  "Semana 9",
+  "Semana 10",
+  "Semana 11",
+  "Semana 12",
+  "Semana 13",
+  "Semana 14",
+  "Semana 15",
+  "Descarga 2"
  ],
  "days": [
   {
@@ -23,7 +30,7 @@
     {
      "id": "n3d1e1",
      "muscle": "Pecho",
-     "name": "Superior en palanca agarre abierto (énfasis declive)",
+     "name": "Press declinado en máquina convergente",
      "sets": 3,
      "repText": "6 a 10",
      "repMin": 6,
@@ -31,7 +38,8 @@
      "failure": false,
      "rir": "1 a 0",
      "restSec": 240,
-     "history": []
+     "history": [],
+     "note": "Base pesada de pecho. Sin parciales si pesa mucho en el estiramiento."
     },
     {
      "id": "n3d1e2",
@@ -44,7 +52,8 @@
      "failure": false,
      "rir": "1 a 0",
      "restSec": 240,
-     "history": []
+     "history": [],
+     "note": "Pecho apoyado. Tira desde las escápulas y al acabar la serie haz 4–6 retracciones escapulares puras (trapecio medio)."
     },
     {
      "id": "n3d1e3",
@@ -55,14 +64,15 @@
      "repMin": 8,
      "repMax": 12,
      "failure": false,
-     "rir": "1 a 0",
+     "rir": "1",
      "restSec": 120,
-     "history": []
+     "history": [],
+     "note": "Plano o ligero declinado. Pausa de 1–2 s en el máximo estiramiento, sin chocar las mancuernas arriba."
     },
     {
      "id": "n3d1e4",
      "muscle": "Hombro",
-     "name": "Elevaciones laterales con mancuernas",
+     "name": "Elevaciones laterales en palanca",
      "sets": 3,
      "repText": "8 a 12",
      "repMin": 8,
@@ -70,7 +80,13 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 90,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Semanas 6–7 (y 14–15): cambia la última serie por 1 Myo-Rep hasta 30 reps.",
+     "seed": {
+      "weight": 27.5,
+      "reps": 13,
+      "from": "fin Josema"
+     }
     },
     {
      "id": "n3d1e5",
@@ -83,7 +99,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 150,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Hombro en extensión para cargar en el estiramiento."
     },
     {
      "id": "n3d1e6",
@@ -96,7 +113,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 150,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Pushdown pesado y estable."
     }
    ]
   },
@@ -116,7 +134,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 90,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Monoarticular inicial para calentar la cadera."
     },
     {
      "id": "n3d2e2",
@@ -129,7 +148,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 150,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Respaldo hacia atrás: mínima flexión de cadera para activar el recto femoral."
     },
     {
      "id": "n3d2e3",
@@ -142,7 +162,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 150,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Sentado o tumbado; el posterior antes de la Hack."
     },
     {
      "id": "n3d2e4",
@@ -155,7 +176,8 @@
      "failure": false,
      "rir": "2 a 0",
      "restSec": 240,
-     "history": []
+     "history": [],
+     "note": "Anchura cómoda para bajar profundo sin que las rodillas se desalineen."
     },
     {
      "id": "n3d2e5",
@@ -168,7 +190,8 @@
      "failure": false,
      "rir": "1 a 2",
      "restSec": 180,
-     "history": []
+     "history": [],
+     "note": "Excéntrica controlada (isquios, glúteo y trapecio superior)."
     },
     {
      "id": "n3d2e6",
@@ -181,19 +204,34 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 60,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Pausa abajo, en el estiramiento."
     }
    ]
   },
   {
    "id": "n3d3",
    "n": 3,
-   "name": "Empuje · pecho superior · hombro 3D · tríceps",
+   "name": "Empuje · hombro lateral · pecho · tríceps",
    "exercises": [
     {
      "id": "n3d3e1",
+     "muscle": "Hombro",
+     "name": "Elevaciones laterales con mancuerna en banco inclinado",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": [],
+     "note": "Banco a 60–75°. Fallo + 2–3 parciales. Pausa de ¼ s abajo y sube al máximo para estandarizar."
+    },
+    {
+     "id": "n3d3e2",
      "muscle": "Pecho",
-     "name": "Press inclinado con mancuernas",
+     "name": "Press plano o inclinado en máquina de discos (convergente)",
      "sets": 3,
      "repText": "6 a 10",
      "repMin": 6,
@@ -202,29 +240,12 @@
      "rir": "2 a 0",
      "restSec": 240,
      "history": [],
-     "seed": {
-      "weight": 22.5,
-      "reps": 8,
-      "from": "fin Josema"
-     }
-    },
-    {
-     "id": "n3d3e2",
-     "muscle": "Hombro",
-     "name": "Elevaciones laterales en polea",
-     "sets": 3,
-     "repText": "8 a 12",
-     "repMin": 8,
-     "repMax": 12,
-     "failure": false,
-     "rir": "0 a 0",
-     "restSec": 90,
-     "history": []
+     "note": "Que cargue fuerte en el estiramiento. Semanas 6–7 (y 14–15): cambia la última serie por 1 Myo-Rep hasta 30 reps."
     },
     {
      "id": "n3d3e3",
-     "muscle": "Pecho",
-     "name": "Cruces en polea con banco 90°",
+     "muscle": "Hombro",
+     "name": "Elevaciones laterales cruzadas en polea",
      "sets": 3,
      "repText": "8 a 12",
      "repMin": 8,
@@ -232,10 +253,25 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 90,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Pico de resistencia a mitad de recorrido / estiramiento."
     },
     {
      "id": "n3d3e4",
+     "muscle": "Pecho",
+     "name": "Cruces ascendentes en polea (en banco)",
+     "sets": 3,
+     "repText": "8 a 12",
+     "repMin": 8,
+     "repMax": 12,
+     "failure": false,
+     "rir": "0 a 0",
+     "restSec": 90,
+     "history": [],
+     "note": "Fallo técnico. Banco pegado a la polea, sin sacar pecho de más y llevando el bíceps hacia la oreja."
+    },
+    {
+     "id": "n3d3e5",
      "muscle": "Triceps",
      "name": "Press frances con mancuerna",
      "sets": 3,
@@ -245,10 +281,11 @@
      "failure": false,
      "rir": "0 a 1",
      "restSec": 120,
-     "history": []
+     "history": [],
+     "note": "Húmero fijo para aislar la extensión de codo."
     },
     {
-     "id": "n3d3e5",
+     "id": "n3d3e6",
      "muscle": "Triceps",
      "name": "Extensor de codo unilateral en polea",
      "sets": 2,
@@ -258,7 +295,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 120,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Control total para corregir asimetrías."
     }
    ]
   },
@@ -270,7 +308,7 @@
     {
      "id": "n3d4e1",
      "muscle": "Espalda",
-     "name": "Jalón al pecho agarre neutro",
+     "name": "Jalón al pecho",
      "sets": 3,
      "repText": "6 a 10",
      "repMin": 6,
@@ -279,6 +317,7 @@
      "rir": "1 a 0",
      "restSec": 180,
      "history": [],
+     "note": "Énfasis dorsal, en máquina o polea. Retroversión pélvica, pies planos y codos a los bolsillos; al final 4–6 depresiones escapulares (trapecio inferior).",
      "seed": {
       "weight": 68,
       "reps": 10,
@@ -296,7 +335,8 @@
      "failure": false,
      "rir": "1 a 0",
      "restSec": 180,
-     "history": []
+     "history": [],
+     "note": "Espalda alta: tira con las escápulas."
     },
     {
      "id": "n3d4e3",
@@ -309,12 +349,13 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 90,
-     "history": []
+     "history": [],
+     "note": "Reverse fly. Fallo técnico. Gírate respecto a la polea para estirar al máximo el deltoides posterior."
     },
     {
      "id": "n3d4e4",
      "muscle": "Biceps",
-     "name": "Curl con mancuernas de pie unilateral",
+     "name": "Curl alterno con mancuernas",
      "sets": 3,
      "repText": "6 a 10",
      "repMin": 6,
@@ -323,11 +364,7 @@
      "rir": "0 a 0",
      "restSec": 150,
      "history": [],
-     "seed": {
-      "weight": 17.5,
-      "reps": 6,
-      "from": "fin Josema"
-     }
+     "note": "Fallo técnico. Ejercicio principal pesado de bíceps (o neutro apoyado)."
     },
     {
      "id": "n3d4e5",
@@ -340,7 +377,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 120,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Predicador o araña; empieza siempre por el brazo más flojo."
     }
    ]
   },
@@ -361,6 +399,7 @@
      "rir": "0 a 0",
      "restSec": 90,
      "history": [],
+     "note": "Fallo técnico. 3.ª frecuencia semanal para el deltoides lateral (polea o máquina).",
      "seed": {
       "weight": 27.5,
       "reps": 13,
@@ -378,7 +417,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 150,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Sentado; monoarticular primero."
     },
     {
      "id": "n3d5e3",
@@ -391,7 +431,8 @@
      "failure": false,
      "rir": "2 a 0",
      "restSec": 240,
-     "history": []
+     "history": [],
+     "note": "Pies bajos, anchura natural y máxima flexión de rodilla."
     },
     {
      "id": "n3d5e4",
@@ -402,9 +443,10 @@
      "repMin": 8,
      "repMax": 10,
      "failure": false,
-     "rir": "1 a 0",
+     "rir": "1",
      "restSec": 180,
-     "history": []
+     "history": [],
+     "note": "Reps por pierna. Gran estímulo en glúteo y cuádriceps."
     },
     {
      "id": "n3d5e5",
@@ -417,7 +459,8 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 120,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Remate analítico."
     },
     {
      "id": "n3d5e6",
@@ -430,15 +473,17 @@
      "failure": false,
      "rir": "0 a 0",
      "restSec": 60,
-     "history": []
+     "history": [],
+     "note": "Fallo técnico. Excéntrica controlada."
     }
    ]
   }
  ],
  "changes": [
-  "Rutina nueva 3: tu plan de 5 días (los descansos D3/D7 del texto no son días en la app).",
-  "Actívala al terminar la Rutina Josema/Ibon. Inicio estimado ~mediados 2028 si sigues el calendario.",
-  "Incluye press convergente tipo declive (palanca), EMG pierna, laterales en 3 frecuencias, etc.",
-  "9 semanas: 4 + descarga + 4. Sin abdomen."
+  "Rutina nueva 3: tu plan de 5 días actualizado (los descansos D3 y D7 del texto no son días en la app).",
+  "Empuje renovado: laterales inclinados con mancuerna, press en máquina de discos, laterales cruzadas y cruces ascendentes en polea.",
+  "2 mesociclos de 8 semanas (16 en total, mismos ejercicios): S1 calibración (RIR 2 en multiarticulares, 1 en analíticos, sin técnicas avanzadas) · S2–5 acumulación (sube kilos o reps cada semana) · S6–7 choque con Myo-Rep en la última serie del press y los laterales de máquina · descarga (la mitad de series, RIR 3–4, sin parciales ni Myo-Reps).",
+  "Series en rango del texto (p. ej. 2–3): la app pone el máximo; con «− serie» bajas una.",
+  "Cada ejercicio muestra su clave técnica debajo de las series."
  ]
 }

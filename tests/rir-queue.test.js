@@ -17,7 +17,7 @@ test('cola de rutinas: next → next2 → next3', () => {
   assert.equal(queueAfter('next2')[0].routine.title, next3.title);
 });
 
-test('fechas encadenadas: 9 semanas calendario (con descarga) entre inicios', () => {
+test('fechas encadenadas: 16 semanas calendario (2 mesociclos con descarga) entre inicios', () => {
   const now = new Date('2026-11-12T12:00:00').getTime();
   const st = { settings: { weekIndex: 6 } };
   const sch = schedule(st, now);
@@ -25,9 +25,9 @@ test('fechas encadenadas: 9 semanas calendario (con descarga) entre inicios', ()
   assert.equal(sch.queue.length, 3);
   assert.equal(sch.queue[0].start, '2027-02-15');
   assert.equal(sch.queue[0].end, span1.end);
-  assert.deepEqual(sch.queue[0].deloadWeeks.map((w) => w.mon), ['2027-03-15']);
+  assert.deepEqual(sch.queue[0].deloadWeeks.map((w) => w.mon), ['2027-04-05', '2027-05-31']);
   assert.equal(sch.queue[1].start, span1.nextStart);
-  assert.equal(sch.queue[1].start, addDays('2027-02-15', 9 * 7));
+  assert.equal(sch.queue[1].start, addDays('2027-02-15', 16 * 7));
   assert.equal(sch.queue[2].start, addDays(sch.queue[1].start, next2.weeks.length * 7));
 });
 

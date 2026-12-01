@@ -77,6 +77,7 @@ function ExerciseCard({ ex, day, session, state, onSetDone }) {
       <p className="mt-1 text-[13px] text-muted">
         {ex.sets} × {ex.repText}{ex.rir ? ` · RIR ${ex.rir}` : ''} · descanso {fmtClock(ex.restSec ?? 0)}
       </p>
+      {ex.note && <p className="mt-1 text-[12px] leading-snug text-muted">{ex.note}</p>}
       <p className="mt-2 text-[13px]">
         <span className={`rounded-pill px-2.5 py-1 font-semibold ${sug.kind === 'weight' ? 'bg-brand text-onbrand' : 'bg-card2 text-brand'}`}>{KIND_LABEL[sug.kind]}</span>
         {sug.last && (

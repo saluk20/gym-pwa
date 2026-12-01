@@ -79,7 +79,8 @@ const out = {
   short: 'Josema',
   weeks,
   days,
-  changes: prev.changes?.slice(1) ?? [
+  changes: [
+    '16 semanas: 2 mesociclos de 8 (semanas 1–7 y descarga, semanas 9–15 y descarga) con los mismos ejercicios.',
     'Inspirada en 16 vídeos Josema + Ibon. Actívala al terminar la Rutina Febrero 2027.',
     'Pecho: presses + contractora. Pierna: aislamientos antes del hack. Laterales sin press militar.',
     'RIR 2→0 en compuestos; reps 6–12 en básicos.',

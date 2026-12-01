@@ -53,8 +53,8 @@ test('la rutina nueva arranca desde el último peso de la actual (semilla) y des
   assert.equal(lp.source, 'app'); assert.equal(lp.weight, 70);
 });
 
-test('rutina siguiente: 9 semanas con descarga, pierna el Día 2, sin abdomen', () => {
-  assert.equal(next.weeks.length, 9);
+test('rutina siguiente: 16 semanas (2 mesociclos) con descarga, pierna el Día 2, sin abdomen', () => {
+  assert.equal(next.weeks.length, 16);
   assert.ok(next.weeks.some((w) => /^Descarga/.test(w)));
   assert.equal(next.days[1].name, 'Pierna');
   assert.ok(!next.days.some((d) => d.exercises.some((e) => e.muscle === 'Abdomen')));
@@ -78,7 +78,7 @@ test('semanas de descarga con fecha (actual y siguiente)', () => {
   assert.deepEqual(w.map((x) => x.mon), ['2026-11-30', '2027-01-11']);
   assert.equal(w[0].sun, '2026-12-06');
   const n = routineWeeks(next.weeks, '2027-02-15').filter((x) => x.deload);
-  assert.deepEqual(n.map((x) => x.mon), ['2027-03-15']);
+  assert.deepEqual(n.map((x) => x.mon), ['2027-04-05', '2027-05-31']);
 });
 
 test('avanzar de semana desplaza el ancla (pronto no adelanta, tarde retrasa)', () => {
